@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none !important; }
+        html { scroll-behavior: smooth; }
+        body {
+          background: #02040c;
+          color: #ffffff;
+          overflow-x: hidden;
+          -webkit-font-smoothing: antialiased;
+        }
+
+        @keyframes fadeSlideUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes blink {
+          0%, 100% { opacity: 1; } 50% { opacity: 0; }
+        }
+        @keyframes scrollPulse {
+          0%, 100% { opacity: 0.4; transform: scaleY(1); }
+          50% { opacity: 0.8; transform: scaleY(1.1); }
+        }
+        @keyframes marquee {
+          from { transform: translateX(0); }
+          to { transform: translateX(-33.33%); }
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; } to { opacity: 1; }
+        }
+        @keyframes glitchAnim {
+          0% { clip-path: inset(40% 0 61% 0); transform: translate(-4px, 0); }
+          20% { clip-path: inset(92% 0 1% 0); transform: translate(4px, 0); }
+          40% { clip-path: inset(43% 0 1% 0); transform: translate(0, 0); }
+          60% { clip-path: inset(25% 0 58% 0); transform: translate(4px, 0); }
+          80% { clip-path: inset(54% 0 7% 0); transform: translate(-4px, 0); }
+          100% { clip-path: inset(58% 0 43% 0); transform: translate(0, 0); }
+        }
+        @keyframes easterPulse {
+          0%, 100% { transform: scale(1); opacity: 1; }
+          50% { transform: scale(1.05); opacity: 0.9; }
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+          content: attr(data-text);
+          position: absolute;
+          top: 0; left: 0;
+          width: 100%; height: 100%;
+        }
+        .glitch-text::before {
+          color: #ff0080;
+          animation: glitchAnim 3s infinite linear alternate-reverse;
+          opacity: 0;
+        }
+        .glitch-text::after {
+          color: #00ffff;
+          animation: glitchAnim 2s infinite linear alternate-reverse;
+          opacity: 0;
+        }
+        .glitch-text:hover::before,
+        .glitch-text:hover::after {
+          opacity: 0.4;
+        }
+
+        .btn-primary:hover {
+          background: rgba(100,200,255,0.12) !important;
+          border-color: rgba(100,200,255,0.7) !important;
+          box-shadow: 0 0 30px rgba(100,200,255,0.15);
+        }
+
+        .btn-send:hover {
+          background: rgba(100,200,255,0.15) !important;
+          box-shadow: 0 0 40px rgba(100,200,255,0.2);
+        }
+
+        .experiment-card:hover {
+          background: rgba(255,255,255,0.03) !important;
+          border-color: rgba(255,255,255,0.12) !important;
+          transform: translateY(-3px);
+        }
+        .experiment-card:hover .card-shine {
+          opacity: 1 !important;
+        }
+
+        input::placeholder, textarea::placeholder {
+          color: rgba(255,255,255,0.2);
+          font-family: 'Orbitron', sans-serif;
+          font-size: 11px;
+          letter-spacing: 2px;
+        }
+        input:focus, textarea:focus {
+          border-color: rgba(100,200,255,0.4) !important;
+          background: rgba(100,200,255,0.03) !important;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #02040c; }
+        ::-webkit-scrollbar-thumb { background: rgba(100,200,255,0.2); border-radius: 2px; }
